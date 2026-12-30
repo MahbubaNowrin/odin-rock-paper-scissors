@@ -1,32 +1,35 @@
 # Rock Paper Scissors
 
-A simple Rock Paper Scissors game built with JavaScript as part of [The Odin Project](https://www.theodinproject.com/).
+A simple Rock Paper Scissors game built with HTML,JavaScript as part of [The Odin Project](https://www.theodinproject.com/).
 
 ## About
 
-This project is a console-based game where a player plays against the computer. The game consists of five rounds, and the final scores determine the winner.
+This project is a browser-based Rock Paper Scissors game where a player competes against the computer. Players can select rock, paper, or scissors by clicking buttons. The game keeps track of both scores and announces the winner when either player reaches 5 points.
 
 ## Features
 
-- Random computer choice: rock, paper, or scissors
-- Player input using a prompt
-- Score tracking for both players
-- Round results displayed in the console
-- Final score and winner announcement after five rounds
+- Interactive UI with three buttons: Rock, Paper, and Scissors.
+- Random computer choice.
+- Score tracking for both the player and computer.
+- Round results displayed on the webpage.
+- Automatic winner announcement when a player reaches 5 points.
+- Buttons are disabled when the game ends.
+- A friendly greeting and an inspirational end message.
 
 ## Technologies Used
 
 - HTML
 - JavaScript
+- DOM Manipulation and Events
 - Git and GitHub
 
 ## How to Play
 
-1. Open the `index.html` file in your browser.
-2. Open the browser Developer Tools and go to the Console.
-3. Enter `rock`, `paper`, or `scissors` when prompted.
-4. Play five rounds against the computer.
-5. Check the final scores and winner in the console.
+1. Open the live website.
+2. Click one of the three buttons: Rock, Paper, or Scissors.
+3. The computer will randomly select its choice.
+4. The round result and scores will be displayed on the webpage.
+5. The first player to reach 5 points wins the game.
 
 ## Live Preview
 [View the live website](https://mahbubanowrin.github.io/odin-rock-paper-scissors/)
