@@ -1,3 +1,9 @@
+ //1.Rock,Paper, and Scissors variable select
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissors = document.querySelector("#scissors");
+
+ // 2.Computer choice
 function getComputerChoice(){
     let randomNumber = Math.random();
 
@@ -10,86 +16,74 @@ function getComputerChoice(){
     }
 }
 
-function getHumanChoice(){
-    const playerSelection = window.prompt ("Let's play! You have to play for 5 times. \n Choose one rock, paper, or scissors: ");
+ //3.Score variables and divs select
+ let humanScore = 0;
+ let computerScore = 0;
 
-    if (playerSelection === null){
-       console.log ("Game Cancelled!");
-       return null;
+ const results = document.querySelector("#results");
+ const score = document.querySelector("#score");
+ const endMessage = document.querySelector("#endMessage");
 
-    }
-    
-    const choice = playerSelection.toLowerCase();
-    
-    if (
-        playerSelection.toLocaleLowerCase() != "rock" &&
-        playerSelection.toLocaleLowerCase() != "paper" &&
-        playerSelection.toLocaleLowerCase() != "scissors"
-    )
-    {
-        console.log ("Invalid Choice! Please choose among rock, paper, or scissors.");
-        return null;
-    }
+//4. Play one round
+function playRound (humanChoice){
 
-    return choice;
-
-}
-
-function playGame(){
-
-let humanScore = 0;
-let computerScore = 0;
-
-function playRound (humanChoice, computerChoice){
+    const computerChoice = getComputerChoice();
      
-    humanChoice = humanChoice.toLowerCase();
     if (humanChoice === "rock" && computerChoice === "scissors"){
-        console.log ("You win! Rock beats scissors.");
+        results.textContent = "You win! You choose rock but Computer choose scissors."
         humanScore++;
     }
     else if (humanChoice === "paper" && computerChoice === "rock"){
-        console.log ("You win! Paper beats rock.");
+        results.textContent = "You win! You choose paper but Computer choose rock.";
         humanScore++;
     }
     else if (humanChoice === "scissors" && computerChoice === "paper"){
-        console.log ("You win! Scissors beats paper.");
+        results.textContent = "You win! You choose scissors but Computer choose paper.";
         humanScore++;
     }
     
     else if (computerChoice === "rock" && humanChoice === "scissors"){
-        console.log ("You lose! Rock beats scissors");
+        results.textContent = "You lose! Computer choose rock but you choose scissors.";
         computerScore++;
     }
     else if (computerChoice === "paper" && humanChoice === "rock"){
-        console.log ("You lose! Paper beats rock");
+        results.textContent = "You lose! Computer choose paper but you choose rock.";
         computerScore++;
     } 
     else if (computerChoice === "scissors" && humanChoice === "paper"){
-        console.log ("You lose! Scissors beats paper");
+        results.textContent = "You lose! Computer choose scissors but you choose paper.";
         computerScore++;
     }
     else {
-        console.log ("It's a draw!");
+        results.textContent = `It's a draw! Both choose ${humanChoice}.`;
+    }
+
+    score.textContent = `Your Score : ${humanScore} | Computer Score : ${computerScore}`;
+    if (humanScore === 5){
+        results.textContent = "Congratulations! You win the game!";
+    }
+    else if (computerScore === 5){
+        results.textContent = "Game Over! Computer wins the game!";
+    }
+    if (humanScore === 5 || computerScore === 5){   
+        rock.disabled = true;
+        paper.disabled = true;
+        scissors.disabled = true;
+
+        endMessage.hidden = false;
+        endMessage.textContent = "Thanks for Playing! Whether you won or lost, remember that every game is a new chance to try again.Keep smiling, keep learning, and never stop believing in yourself. You're doing great!";
+
     }
 
 }
 
-playRound(getHumanChoice(), getComputerChoice());
-playRound(getHumanChoice(), getComputerChoice());
-playRound(getHumanChoice(), getComputerChoice());
-playRound(getHumanChoice(), getComputerChoice());
-playRound(getHumanChoice(), getComputerChoice());
-
-console.log ("Final Score: ");
-console.log ("Human Score: " + humanScore);
-console.log ("Computer Score: " + computerScore);
-
-if (humanScore > computerScore){
-    console.log ("You win the game!");
-}else if (computerScore > humanScore){
-    console.log ("Computer wins the game!");
-}else {
-    console.log ("The game is draw!");
-}
-}
-playGame();
+ // 5.Event listener
+ rock.addEventListener( "click", ()=> {
+    playRound("rock");
+});
+paper.addEventListener( "click",()=> {
+    playRound("paper");
+});
+scissors.addEventListener( "click", ()=> {
+    playRound("scissors");
+})
